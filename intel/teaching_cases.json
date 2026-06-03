@@ -1,0 +1,413 @@
+{
+  "_meta": {
+    "schema_version": "1.1",
+    "title": "Bitcoin teaching cases with address/transaction intelligence",
+    "generated_on": "2026-06-03",
+    "scope": "Educational examples for transaction inspection, attribution limits and forensic reasoning.",
+    "important_limitations": [
+      "The address/tx examples are starting points for teaching, not complete case datasets.",
+      "Labels should be displayed with source and confidence, never as absolute proof of ownership.",
+      "For crime/compliance use-cases, corroborate with official filings, subpoenas/KYC, professional intelligence, and live chain data."
+    ]
+  },
+  "cases": [
+    {
+      "case_name": "Genesis Block / first coinbase output",
+      "date": "2009-01-03",
+      "case_type": "historical_protocol",
+      "risk": "NONE",
+      "confidence": "blockchain_fact",
+      "source": "Bitcoin blockchain; genesis block coinbase transaction.",
+      "source_url": "https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+      "addresses": [
+        {
+          "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+          "role": "genesis_coinbase_output",
+          "label": "Genesis block coinbase address",
+          "category": "historical",
+          "evidence_type": "onchain_output",
+          "description": "The famous genesis block output address. Useful for explaining coinbase outputs and the difference between historical labels and spendability."
+        }
+      ],
+      "transactions": [
+        {
+          "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+          "role": "genesis_coinbase"
+        }
+      ],
+      "teaching_points": [
+        "Coinbase transactions create new coins according to consensus rules.",
+        "The genesis block is special; the subsidy output is historically visible but not spendable through the normal UTXO path.",
+        "Address labels can be historical/contextual without implying a known legal identity."
+      ]
+    },
+    {
+      "case_name": "First Bitcoin transaction: Satoshi to Hal Finney",
+      "date": "2009-01-12",
+      "case_type": "historical_transaction",
+      "risk": "NONE",
+      "confidence": "blockchain_fact_plus_historical_context",
+      "source": "Bitcoin blockchain block 170; widely documented as first BTC transfer to Hal Finney.",
+      "source_url": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+      "addresses": [
+        {
+          "address": "12cbQLTFMXRnSzktFkuoG3eHoMeFtpTu3S",
+          "role": "sender_change",
+          "label": "Satoshi-associated change output in first BTC transaction",
+          "category": "historical",
+          "evidence_type": "onchain_output_plus_historical_context",
+          "description": "Change side of the first known Bitcoin transfer; useful for explaining change outputs."
+        },
+        {
+          "address": "1Q2TWHE3GMdB6BZKafqwxXtWAWgFt5Jvm3",
+          "role": "recipient",
+          "label": "Hal Finney recipient address",
+          "category": "historical",
+          "evidence_type": "onchain_output_plus_historical_context",
+          "description": "Recipient output of 10 BTC in the first known Bitcoin transaction."
+        }
+      ],
+      "transactions": [
+        {
+          "txid": "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+          "role": "first_transfer"
+        }
+      ],
+      "teaching_points": [
+        "Use this to teach inputs, outputs and change.",
+        "The social/historical attribution comes from external context, not from the address alone.",
+        "Early Bitcoin transactions often had zero fee and simple scripts."
+      ]
+    },
+    {
+      "case_name": "Bitcoin Pizza Day",
+      "date": "2010-05-22",
+      "case_type": "historical_payment",
+      "risk": "NONE",
+      "confidence": "public_historical_context",
+      "source": "BitcoinTalk post and historical reporting; exact address sets should be verified live before use in grading.",
+      "source_url": "https://bitcointalk.org/index.php?topic=137.0",
+      "addresses": [],
+      "transactions": [],
+      "teaching_points": [
+        "First famous real-world purchase using Bitcoin: 10,000 BTC for two pizzas.",
+        "Good case to discuss value over time, price discovery and off-chain agreement versus on-chain settlement.",
+        "Because forum posts and later summaries are easier to Google than raw transaction evidence, this is better as context than as a forensic tracing exercise."
+      ],
+      "instructor_note": "Kept without a hardcoded address/txid because many online reposts contain unsourced or conflicting transaction references. Add only after verifying against a full node or reliable explorer API."
+    },
+    {
+      "case_name": "Bitcoin value-overflow incident",
+      "date": "2010-08-15",
+      "case_type": "consensus_bug",
+      "risk": "PROTOCOL_CRITICAL",
+      "confidence": "historical_protocol_fact",
+      "source": "Bitcoin history: integer overflow bug created two outputs of more than 92 billion BTC before the chain was reorganized/fixed.",
+      "source_url": "https://en.bitcoin.it/wiki/Value_overflow_incident",
+      "addresses": [],
+      "transactions": [],
+      "teaching_points": [
+        "Consensus bugs are existential: all validating nodes must agree on monetary rules.",
+        "A transaction can be visible historically but later invalidated by consensus response/reorg.",
+        "Excellent case for explaining why block explorers are not the same as consensus validation."
+      ],
+      "instructor_note": "Use as protocol-forensics case. Add the exact invalid transaction hash only after verifying with archival sources/full-node data."
+    },
+    {
+      "case_name": "Bitcoin Eater burn address",
+      "date": "2011-ongoing",
+      "case_type": "burn_address",
+      "risk": "NONE",
+      "confidence": "public_protocol_context",
+      "source": "Publicly recognized burn-address example; use to discuss provably/unprovably unspendable outputs.",
+      "source_url": "https://mempool.space/address/1BitcoinEaterAddressDontSendf59kuE",
+      "addresses": [
+        {
+          "address": "1BitcoinEaterAddressDontSendf59kuE",
+          "role": "burn_address",
+          "label": "Bitcoin Eater burn address",
+          "category": "burn",
+          "evidence_type": "vanity_burn_address",
+          "description": "A famous burn-style address. The private key is assumed unknown; use this to discuss why 'unspendable' is sometimes probabilistic rather than mathematically proven."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Burn addresses are useful to explain loss of coins and address construction.",
+        "A vanity burn address is not the same as an OP_RETURN provably unspendable output.",
+        "Students should distinguish 'no known private key' from 'consensus-unspendable'."
+      ]
+    },
+    {
+      "case_name": "Counterparty proof-of-burn address",
+      "date": "2014-01-02",
+      "case_type": "proof_of_burn",
+      "risk": "NONE",
+      "confidence": "public_protocol_context",
+      "source": "Counterparty proof-of-burn used a recognizable burn address for XCP distribution.",
+      "source_url": "https://counterparty.io/docs/basics/what-is-xcp/",
+      "addresses": [
+        {
+          "address": "1CounterpartyXXXXXXXXXXXXXXXUWLpVr",
+          "role": "proof_of_burn_address",
+          "label": "Counterparty proof-of-burn address",
+          "category": "burn",
+          "evidence_type": "protocol_design_context",
+          "description": "Counterparty/XCP proof-of-burn address; useful for explaining embedded protocols and token bootstrapping on Bitcoin."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Proof-of-burn demonstrates that Bitcoin transactions can be used as signaling/issuance mechanisms for external protocols.",
+        "Good contrast to OP_RETURN and colored-coin style designs.",
+        "Students can inspect inflows and reason about why funds are intentionally destroyed."
+      ]
+    },
+    {
+      "case_name": "Twitter Bitcoin Scam 2020",
+      "date": "2020-07-15",
+      "case_type": "social_engineering_scam",
+      "risk": "HIGH",
+      "confidence": "public_reported_exact_address",
+      "source": "Public reporting and blockchain explorers for the scam collection address; law-enforcement attribution used KYC/OSINT in addition to chain data.",
+      "source_url": "https://mempool.space/address/bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+      "addresses": [
+        {
+          "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+          "role": "collection_address",
+          "label": "Twitter Hack 2020 scam collection address",
+          "category": "scam",
+          "evidence_type": "exact_address_match_public_reporting",
+          "description": "Scam address advertised during the July 2020 Twitter account hijacking."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "The root cause was platform/social-engineering compromise, not a Bitcoin protocol failure.",
+        "Single collection address makes victim inflows easy to enumerate.",
+        "Attribution required more than on-chain data: exchange KYC, IP logs, accounts, communications and device evidence."
+      ]
+    },
+    {
+      "case_name": "Silk Road seizure address",
+      "date": "2013-10-01",
+      "case_type": "law_enforcement_seizure",
+      "risk": "HIGH",
+      "confidence": "public_reported_exact_address",
+      "source": "Publicly reported FBI seizure address; verify against court exhibits before using as official evidence.",
+      "source_url": "https://mempool.space/address/1F1tAaz5x1HUXrCNLbtMDqcw6o5GNn4xqX",
+      "addresses": [
+        {
+          "address": "1F1tAaz5x1HUXrCNLbtMDqcw6o5GNn4xqX",
+          "role": "seizure_address",
+          "label": "Silk Road seizure address attributed to FBI custody",
+          "category": "law_enforcement_seized",
+          "evidence_type": "exact_address_match_public_reporting",
+          "description": "Publicly discussed address associated with seized Silk Road bitcoins."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Seizure cases show the intersection of on-chain movement and off-chain key custody.",
+        "A seizure address can be public, but the legal proof is in warrants/court records, not merely in the blockchain.",
+        "Useful to discuss auctions, custody, forfeiture and evidentiary chain of custody."
+      ]
+    },
+    {
+      "case_name": "Bitcoin Savings & Trust / Trendon Shavers Ponzi",
+      "date": "2012-08-01",
+      "case_type": "ponzi_scheme",
+      "risk": "HIGH",
+      "confidence": "legal_case_context_public_address_unverified",
+      "source": "SEC/DOJ legal case is real; individual public address labels require corroboration before official use.",
+      "source_url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-22750",
+      "addresses": [
+        {
+          "address": "1Gkm5MV3t4aVCgQEo7P7rfXhCzTbRF2N5S",
+          "role": "reported_operator_address",
+          "label": "Reported Bitcoin Savings & Trust / Trendon Shavers address",
+          "category": "ponzi",
+          "evidence_type": "public_reported_address_requires_corroboration",
+          "description": "Use as a low-to-medium confidence OSINT address example tied to a real SEC/DOJ case."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Good early case for explaining investment fraud with Bitcoin-denominated promises.",
+        "Teaches why legal case facts and address attribution must be kept separate.",
+        "Students should cite which claim is legal fact and which claim is address intelligence."
+      ]
+    },
+    {
+      "case_name": "WannaCry Ransomware Attack",
+      "date": "2017-05-12",
+      "case_type": "ransomware",
+      "risk": "CRITICAL",
+      "confidence": "official",
+      "source": "DOJ indictment (2018), OFAC SDN designation, FBI IC3 reports",
+      "source_url": "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and",
+      "addresses": [
+        {
+          "address": "13AM4VW2dhxYgXeQepoHkHSQuy6NgaEb94",
+          "role": "ransomware_collection",
+          "label": "WannaCry ransom address #1",
+          "category": "ransomware",
+          "evidence_type": "hardcoded_in_malware",
+          "description": "One of three Bitcoin addresses hardcoded into the WannaCry ransomware binary. Received ransom payments from ~300,000 infected computers in 150 countries."
+        },
+        {
+          "address": "12t9YDPgwueZ9NyMgw519p7AA8isjr6SMw",
+          "role": "ransomware_collection",
+          "label": "WannaCry ransom address #2",
+          "category": "ransomware",
+          "evidence_type": "hardcoded_in_malware",
+          "description": "Second WannaCry ransom address. The three addresses collectively received ~$140,000 in BTC."
+        },
+        {
+          "address": "115p7UMMngoj1pMvkpHijcRdfJNXj6LrLn",
+          "role": "ransomware_collection",
+          "label": "WannaCry ransom address #3",
+          "category": "ransomware",
+          "evidence_type": "hardcoded_in_malware",
+          "description": "Third WannaCry ransom address. Attributed to the DPRK-linked Lazarus Group by FBI and OFAC."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Ransomware addresses are hardcoded in the malware binary — extremely high confidence attribution.",
+        "Only three addresses for a global attack — poor operational security by the attackers.",
+        "Despite only ~$140k collected, the global damage was estimated at $4-8 billion.",
+        "The BTC was eventually moved through mixers; chain analysis partially tracked the laundering.",
+        "OFAC sanctioned the Lazarus Group and associated individuals (Park Jin Hyok).",
+        "Good case for teaching: hardcoded evidence > heuristic clustering."
+      ]
+    },
+    {
+      "case_name": "Bitfinex Hack 2016 (and 2022 seizure)",
+      "date": "2016-08-02",
+      "case_type": "exchange_hack",
+      "risk": "HIGH",
+      "confidence": "official",
+      "source": "DOJ criminal complaint (2022), Bitfinex public disclosure",
+      "source_url": "https://www.justice.gov/opa/pr/two-arrested-alleged-conspiracy-launder-45-billion-stolen-cryptocurrency",
+      "addresses": [
+        {
+          "address": "bc1qazcm763858nkj2dz7g20jud8mu0kgfeyms22k2",
+          "role": "seizure_address",
+          "label": "DOJ seizure address (Bitfinex hack recovery, 2022)",
+          "category": "seized",
+          "evidence_type": "court_filing",
+          "description": "Address used by DOJ to seize ~94,000 BTC recovered from the 2016 Bitfinex hack. Ilya Lichtenstein and Heather Morgan were arrested."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Largest cryptocurrency seizure in DOJ history at the time (~$3.6B in Feb 2022).",
+        "The hackers used sophisticated laundering: chain-hopping, mixers, darknet markets, fake identities.",
+        "Despite years of laundering, blockchain analysis (Chainalysis) traced the funds.",
+        "Key lesson: Bitcoin's public ledger makes laundering extremely difficult over long time horizons.",
+        "The funds sat largely unmoved for years — 'blockchain never forgets'."
+      ]
+    },
+    {
+      "case_name": "Colonial Pipeline Ransomware (DarkSide)",
+      "date": "2021-05-07",
+      "case_type": "ransomware",
+      "risk": "HIGH",
+      "confidence": "official",
+      "source": "DOJ press release (2021), FBI recovery affidavit",
+      "source_url": "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside",
+      "addresses": [
+        {
+          "address": "bc1qq2euq8pw950klpjcawuy4uj39ym43hs6cfsegq",
+          "role": "ransomware_payment",
+          "label": "Colonial Pipeline DarkSide ransom payment destination",
+          "category": "ransomware",
+          "evidence_type": "court_filing",
+          "description": "Address where Colonial Pipeline paid 75 BTC (~$4.4M) ransom. FBI later recovered 63.7 BTC using a seized private key."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "FBI recovered most of the ransom by obtaining the private key — not by 'cracking' Bitcoin.",
+        "The private key was likely obtained through infrastructure seizure or informant cooperation.",
+        "This case proved that Bitcoin ransomware payments are not always unrecoverable.",
+        "Colonial Pipeline shutdown caused fuel shortages across US East Coast — real-world impact.",
+        "Good case for discussing: when does paying ransom make sense? How does recovery work?"
+      ]
+    },
+    {
+      "case_name": "Mt. Gox collapse",
+      "date": "2014-02-28",
+      "case_type": "exchange_hack",
+      "risk": "MEDIUM",
+      "confidence": "official",
+      "source": "Tokyo District Court insolvency proceedings, public reporting",
+      "source_url": "https://www.mtgox.com/",
+      "addresses": [
+        {
+          "address": "1Drt3c8pSdrkyjuBiwVcSSixZwQtMZ3Tew",
+          "role": "cold_wallet",
+          "label": "Mt. Gox cold wallet (pre-collapse)",
+          "category": "hack_proceeds",
+          "evidence_type": "public_reported_address_requires_corroboration",
+          "description": "Publicly reported Mt. Gox cold wallet. 850,000 BTC lost. Creditor repayments began in 2024."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Largest Bitcoin exchange hack at the time — 850,000 BTC (~6% of all BTC).",
+        "Insolvency process took 10 years (2014-2024) — Japanese court system.",
+        "Key lesson: 'Not your keys, not your coins'.",
+        "Hot-wallet vs cold-wallet security architecture.",
+        "Market impact: BTC price dropped significantly after the announcement."
+      ]
+    },
+    {
+      "case_name": "PlusToken Ponzi Scheme",
+      "date": "2019-06-01",
+      "case_type": "ponzi",
+      "risk": "HIGH",
+      "confidence": "public_reported",
+      "source": "Chainalysis 2020 Crypto Crime Report, Chinese court proceedings",
+      "source_url": "https://blog.chainalysis.com/reports/plustoken-scam-bitcoin-price/",
+      "addresses": [
+        {
+          "address": "1BXaMvZkxGHCxBYBGacJ2uz3w9TbGvPcTJ",
+          "role": "collection_address",
+          "label": "PlusToken reported collection address",
+          "category": "ponzi",
+          "evidence_type": "public_reported_address_requires_corroboration",
+          "description": "Publicly reported PlusToken Ponzi collection address. ~$2B in damages, mainly in Asia."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "One of the largest crypto Ponzi schemes — ~$2 billion in estimated losses.",
+        "Operators used Wasabi Wallet and ChipMixer for laundering.",
+        "Despite mixing, Chainalysis tracked the majority of funds.",
+        "Large sell-offs of stolen BTC may have affected BTC market price in 2019.",
+        "Good case for teaching mixer limitations and large-scale fund tracing."
+      ]
+    },
+    {
+      "case_name": "Ronin Bridge Hack (Lazarus Group)",
+      "date": "2022-03-23",
+      "case_type": "bridge_hack",
+      "risk": "CRITICAL",
+      "confidence": "official",
+      "source": "FBI public attribution statement (2022), OFAC designation",
+      "source_url": "https://www.fbi.gov/news/press-releases/fbi-statement-on-attribution-of-malicious-cyber-activity-posed-by-the-dprk",
+      "addresses": [],
+      "transactions": [],
+      "teaching_points": [
+        "Largest DeFi hack at the time — ~$620M stolen (173,600 ETH + 25.5M USDC).",
+        "FBI attributed the attack to the Lazarus Group (DPRK) within weeks.",
+        "Primarily an Ethereum event, but stolen funds were partially bridged to Bitcoin.",
+        "OFAC sanctioned the Ethereum addresses used; demonstrates cross-chain attribution.",
+        "Good case for discussing: state-sponsored hacking, cross-chain tracing, and OFAC scope."
+      ],
+      "instructor_note": "This is primarily an Ethereum case. Bitcoin addresses involved are secondary/laundering destinations. Include only if teaching cross-chain analysis."
+    }
+  ]
+}

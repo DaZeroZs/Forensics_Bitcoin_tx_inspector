@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Generated HTML reports
+tx_*.html
+
+# Intel caches (user-specific, regenerated with --update-intel)
+intel/ofac_addresses.json
+intel/bitcoinabuse_cache.json
+intel/chainabuse_cache.json
+
+# Keep templates and teaching cases
+!intel/teaching_cases.json
+!intel/exchange_addresses.json
+
+# Legacy file (replaced by /intel/ folder)
+known_addresses.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
