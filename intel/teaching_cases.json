@@ -408,6 +408,100 @@
         "Good case for discussing: state-sponsored hacking, cross-chain tracing, and OFAC scope."
       ],
       "instructor_note": "This is primarily an Ethereum case. Bitcoin addresses involved are secondary/laundering destinations. Include only if teaching cross-chain analysis."
+    },
+    {
+      "case_name": "Interesting addresses on the Bitcoin blockchain (Medium)",
+      "date": "2014-03-01",
+      "case_type": "address_edge_cases",
+      "risk": "MEDIUM",
+      "confidence": "public_reported",
+      "source": "Keir Finlow-Bates, Medium article reposted 2023 (originally 2014)",
+      "source_url": "https://kf106.medium.com/interesting-addresses-on-the-bitcoin-blockchain-e0956f06ec01",
+      "addresses": [
+        {
+          "address": "16QaFeudRUt8NYy2yzjm3BMvG4xBbAsBFM",
+          "role": "invalid_private_key_zero_case",
+          "label": "Address derived from private key 0 demonstration",
+          "category": "historical",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Shown as an edge case: private key 0 is invalid, so coins sent here are considered unspendable in practice."
+        },
+        {
+          "address": "1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E",
+          "role": "blank_public_key_case",
+          "label": "Blank public key hashing edge-case address",
+          "category": "burn",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Address from hashing an empty public key input; presented as an implementation error edge case with effectively lost funds."
+        },
+        {
+          "address": "1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm",
+          "role": "obvious_private_key_1",
+          "label": "Private key 1 demonstration address",
+          "category": "historical",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Address corresponding to trivial private key 1; used to show why obvious private keys are unsafe."
+        },
+        {
+          "address": "163bgHt747rfMKf7tM6XEoCzhKbvrYgZ6N",
+          "role": "obvious_private_key_126",
+          "label": "Private key 126 demonstration address",
+          "category": "historical",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Address corresponding to private key 126; another example of weak, guessable key material."
+        },
+        {
+          "address": "12M4QznuNZH2BRVbLK8SKvNqGTPJpCpST7",
+          "role": "obvious_private_key_2pow256_minus_1",
+          "label": "2^256-1 edge-case key demonstration address",
+          "category": "historical",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Address tied to the 2^256-1 edge-case key discussion; article notes modulo reduction behavior in implementations."
+        },
+        {
+          "address": "1JPbzbsAx1HyaDQoLMapWGoqf9pD5uha5m",
+          "role": "largest_valid_ecdsa_private_key",
+          "label": "Largest valid ECDSA private key demonstration address",
+          "category": "historical",
+          "evidence_type": "public_reported_technical_demo",
+          "description": "Address associated with the largest valid secp256k1 private key, used in educational edge-case analysis."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "Edge-case key material (0, tiny integers, bounds) is useful for testing but unsafe for custody.",
+        "A syntactically valid address is not proof that funds are recoverable.",
+        "Brain-wallet style passphrases are brute-forceable; avoid deterministic low-entropy key derivation.",
+        "Keep confidence at public_reported unless corroborated with independent on-chain reconstruction."
+      ],
+      "instructor_note": "This case is excellent for secure-key-generation training and wallet implementation QA."
+    },
+    {
+      "case_name": "NotPetya ransomware campaign",
+      "date": "2017-06-27",
+      "case_type": "ransomware",
+      "risk": "CRITICAL",
+      "confidence": "public_reported",
+      "source": "Widely reported by incident-response and media coverage during the June 2017 outbreak; use with corroboration for legal attribution.",
+      "source_url": "https://en.wikipedia.org/wiki/2017_Ukraine_ransomware_attacks",
+      "addresses": [
+        {
+          "address": "1Mz7153HMuxXTuR2R1t78mGSdzaAtNbBWX",
+          "role": "ransom_collection",
+          "label": "NotPetya reported ransom payment wallet",
+          "category": "ransomware",
+          "evidence_type": "public_reported_exact_address",
+          "description": "Single BTC wallet broadly reported in NotPetya payment instructions. The operation is widely assessed as destructive wiper behavior rather than revenue-motivated ransomware."
+        }
+      ],
+      "transactions": [],
+      "teaching_points": [
+        "NotPetya is a key case where ransom UX existed but recovery/decryption was effectively non-operational.",
+        "A campaign wallet can be real while the attacker objective is sabotage, not profit.",
+        "Use this case to teach the distinction between payment address attribution and actor attribution.",
+        "For courtroom-grade claims, corroborate with government advisories and incident-response primary reports."
+      ],
+      "instructor_note": "Keep confidence at public_reported unless the address is validated against malware samples or primary forensic reports in your workflow."
     }
   ]
 }
