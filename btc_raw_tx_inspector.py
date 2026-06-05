@@ -3177,10 +3177,10 @@ def _analyze_wallet_fingerprint(
         if tc:
             parts_tc: list[str] = []
             if tc.get("teaching_points"):
-                parts_tc.append("LERNPUNKTE:")
+                parts_tc.append("TEACHING POINTS:")
                 parts_tc.extend(f"  • {tp}" for tp in tc["teaching_points"])
             if tc.get("instructor_note"):
-                parts_tc.append(f"\nHINWEIS FÜR DOZENTEN: {tc['instructor_note']}")
+                parts_tc.append(f"\nINSTRUCTOR NOTE: {tc['instructor_note']}")
             if tc.get("source_url"):
                 parts_tc.append(f"\nQUELLE: {tc['source_url']}")
             if parts_tc:
